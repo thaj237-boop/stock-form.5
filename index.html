@@ -1,0 +1,129 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock In/Out Record</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #5f4444;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #291111;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.1);
+      width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+      background: #2b2b2b;
+      color: #fff;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Stock In / Out Record</h2>
+
+    <label>Date</label>
+    <input type="date" class="data-input">
+
+    <label>Item Name</label>
+    <select class="data-input">
+      <option value="">Select Item</option>
+      <option>Option 1</option>
+      <option>Option 2</option>
+      <option>Option 3</option>
+      <option>Option 4</option>
+      <option>Option 5</option>
+      <option>acrylic</option>
+      <option>Option 7</option>
+      <option>Option 8</option>
+      <option>Option 9</option>
+      <option>Option 10</option>
+    </select>
+
+    <label>Quantity</label>
+    <input type="number" class="data-input">
+
+    <label>Transaction Type</label>
+    <select class="data-input">
+      <option value="">Select Type</option>
+      <option>In</option>
+      <option>Out</option>
+    </select>
+
+    <label>Job Name</label>
+    <input type="text" class="data-input">
+
+    <label>Job Number</label>
+    <input type="text" class="data-input">
+
+    <label>Notes</label>
+    <textarea rows="3" class="data-input"></textarea>
+
+    <button id="saveBtn">Save</button>
+  </div>
+
+  <script>
+    const inputs = document.querySelectorAll('.data-input');
+
+    inputs.forEach((input, index) => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === 'ArrowDOWN') {
+          event.preventDefault();
+          const nextInput = inputs[index + 1];
+          if (nextInput) nextInput.focus();
+        } else if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          const prevInput = inputs[index - 1];
+          if (prevInput) prevInput.focus();
+        }
+      });
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      alert('Data saved! (Firebase connection will be added next)');
+    });
+  </script>
+</body>
+</html>
